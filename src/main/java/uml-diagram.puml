@@ -1,0 +1,79 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Product {
+    - productId: String
+    - name: String
+    - price: double
+    + Product(productId, name, price)
+    + getProductId(): String
+    + getName(): String
+    + setName(name): void
+    + getPrice(): double
+    + setPrice(price): void
+    + getDescription(): String
+    + toString(): String
+}
+
+class ComputerDevice {
+    - brand: String
+    - ramSizeGB: int
+    + ComputerDevice(productId, name, price, brand, ramSizeGB)
+    + getBrand(): String
+    + setBrand(brand): void
+    + getRamSizeGB(): int
+    + setRamSizeGB(ramSize): void
+    + getDescription(): String
+    + toString(): String
+}
+
+class Laptop {
+    - weightKg: double
+    - screenSizeInches: double
+    + Laptop(productId, name, price, brand, ramSizeGB, weightKg, screenSize)
+    + getWeightKg(): double
+    + setWeightKg(weight): void
+    + getScreenSizeInches(): double
+    + setScreenSizeInches(size): void
+    + getDescription(): String
+    + {final} portableInfo(): void
+    + toString(): String
+}
+
+class GamingLaptop {
+    - gpuModel: String
+    - refreshRateHz: int
+    + GamingLaptop(productId, name, price, brand, ramSizeGB, weightKg, screenSize, gpuModel, refreshRate)
+    + getGpuModel(): String
+    + setGpuModel(model): void
+    + getRefreshRateHz(): int
+    + setRefreshRateHz(rating): void
+    + getDescription(): String
+    + runGame(gameName): void
+    + toString(): String
+}
+
+class Workstation {
+    - cpuModel: String
+    - hasEccMemory: boolean
+    + Workstation(productId, name, price, brand, ramSizeGB, cpuModel, hasEccMemory)
+    + getCpuModel(): String
+    + setCpuModel(model): void
+    + isHasEccMemory(): boolean
+    + setHasEccMemory(flag): void
+    + getDescription(): String
+    + render3DModel(modelName): void
+    + toString(): String
+}
+
+Product <|-- ComputerDevice
+ComputerDevice <|-- Laptop
+Laptop <|-- GamingLaptop : <<final>>
+ComputerDevice <|-- Workstation
+
+note right of Product : Рівень 1\nБазовий стан
+note right of ComputerDevice : Рівень 2\nДодає brand, ramSizeGB
+note right of Laptop : Рівень 3\nДодає weight, screenSize
+note right of GamingLaptop : Рівень 4 (final)\nДодає gpuModel, refreshRate
+note right of Workstation : Розгалуження\nДодає cpuModel, eccMemory
+@enduml
